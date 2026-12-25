@@ -1,52 +1,19 @@
 {
-  "$schema": "https://www.raycast.com/schemas/extension.json",
   "name": "orion-palette",
-  "title": "Orion Palette",
-  "description": "Arc-style command palette for the Orion browser",
-  "icon": "extension-icon.png",
-  "author": "poclerson",
-  "categories": [
-    "Productivity",
-    "Applications"
-  ],
+  "version": "0.1.0",
+  "private": true,
+  "description": "Arc-style command palette WebExtension for the Orion browser",
   "license": "MIT",
-  "commands": [
-    {
-      "name": "search-tabs",
-      "title": "Search Orion Tabs",
-      "subtitle": "Orion",
-      "description": "Fuzzy-search open tabs across all Orion windows and switch to one",
-      "mode": "view",
-      "preferences": [
-        {
-          "name": "includeHiddenWindows",
-          "title": "Hidden Windows",
-          "label": "Include hidden windows",
-          "description": "Also list tabs from Orion windows that are not visible. Orion keeps closed windows around as hidden windows, so this is off by default.",
-          "type": "checkbox",
-          "default": false,
-          "required": false
-        }
-      ]
-    }
-  ],
-  "dependencies": {
-    "@raycast/api": "^2.18.1",
-    "@raycast/utils": "^2.3.3"
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "package": "node build.mjs && cd dist && rm -f ../orion-palette.zip && zip -qr ../orion-palette.zip .",
+    "test": "node test/fuzzy.test.mjs"
   },
   "devDependencies": {
-    "@raycast/eslint-config": "^2.2.0",
-    "@types/node": "^22.0.0",
-    "@types/react": "^19.0.0",
-    "eslint": "^9.0.0",
-    "prettier": "^3.0.0",
+    "@types/chrome": "^0.0.300",
+    "esbuild": "^0.24.0",
     "typescript": "^5.6.0"
-  },
-  "scripts": {
-    "build": "ray build",
-    "dev": "ray develop",
-    "fix-lint": "ray lint --fix",
-    "lint": "ray lint",
-    "typecheck": "tsc --noEmit"
   }
 }

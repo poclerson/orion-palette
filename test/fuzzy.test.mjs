@@ -1,0 +1,12 @@
+import { build } from "esbuild";
+const out = await build({ entryPoints: ["src/shared/fuzzy.ts"], bundle: true, write: false, format: "esm" });
+const { fuzzyScore, looksLikeUrl } = await import("data:text/javascript," + encodeURIComponent(out.outputFiles[0].text));
+const assert = (c, m) => { if (!c) { console.error("FAIL", m); process.exitCode = 1; } else console.log("ok  ", m); };
+assert(fuzzyScore("orion", "Close Tabs to the Right remove cleanup below") < 0, "no scattered match for 'orion' in command");
+assert(fuzzyScore("rel", "Orion Browser macOS Release Notes") > 0, "substring match");
+assert(fuzzyScore("rn", "Release Notes") > 0, "word-initial subsequence");
+assert(fuzzyScore("ptab", "Pin Tab") > 0, "pin tab abbreviation");
+assert(fuzzyScore("yt", "YouTube") < fuzzyScore("you", "YouTube"), "substring beats subsequence");
+assert(looksLikeUrl("github.com/foo") === "https://github.com/foo", "bare domain -> https");
+assert(looksLikeUrl("localhost:3000") === "http://localhost:3000", "localhost");
+assert(looksLikeUrl("hello world") === null && looksLikeUrl("orion") === null, "plain words are not URLs");

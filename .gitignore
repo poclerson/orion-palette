@@ -1,5 +1,5 @@
 node_modules/
 dist/
-.raycast/
-*.log
+*.zip
+test/overlay.js
 .DS_Store

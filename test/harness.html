@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Orion Palette harness</title>
+<style>body{font:16px -apple-system,sans-serif;margin:40px;background:linear-gradient(135deg,#e8eefc,#fdf1f5)} h1{font-size:40px}</style></head>
+<body>
+<h1>Some web page behind the palette</h1>
+<p>Lorem ipsum dolor sit amet. This page simulates a site; the palette is injected as an overlay.</p>
+<script>
+  // Mock of the WebExtension messaging layer used by the palette.
+  const tabs = [
+    ["Pull requests · poclerson/orion-palette", "https://github.com/poclerson/orion-palette/pulls", true],
+    ["Inbox (3) — Fastmail", "https://app.fastmail.com/mail/Inbox", true],
+    ["YouTube", "https://www.youtube.com/", false],
+    ["Kagi Search", "https://kagi.com/", false],
+    ["MDN — commands.update()", "https://developer.mozilla.org/docs/Mozilla/Add-ons/WebExtensions/API/commands/update", false],
+    ["Orion Browser macOS Release Notes", "https://orionbrowser.com/updates/orion-release-notes.html", false],
+    ["Some web page behind the palette", "http://localhost/harness.html", false],
+  ].map(([title, url, pinned], i) => ({ id: i + 1, windowId: 1, index: i, title, url, pinned, active: i === 6, audible: i === 2, muted: false }));
+  window.__calls = [];
+  window.chrome = { runtime: { onMessage: { addListener() {} }, async sendMessage(msg) {
+    window.__calls.push(msg);
+    if (msg.type === "getState") return { tabs: [...tabs.slice(0, 6)], context: tabs[6] };
+    if (msg.type === "searchLinks") return [
+      { title: "Orion feedback forum", url: "https://orionfeedback.org/", source: "bookmark" },
+      { title: "orion browser extensions api coverage", url: "https://help.kagi.com/orion/browser-extensions/webext-api-coverage.html", source: "history" },
+    ];
+    return { ok: true };
+  } } };
+</script>
+<script src="overlay.js"></script>
+</body></html>

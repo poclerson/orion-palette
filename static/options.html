@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Orion Palette — Settings</title>
+    <style>
+      :root { color-scheme: light dark; --muted: rgba(127,127,127,.9); --line: rgba(127,127,127,.25); --accent: #5b46dc; }
+      body { font: 14px/1.5 -apple-system, BlinkMacSystemFont, sans-serif; max-width: 640px; margin: 48px auto; padding: 0 24px; }
+      h1 { font-size: 22px; margin: 0 0 4px; }
+      h2 { font-size: 15px; margin: 32px 0 8px; }
+      p.lead, .hint { color: var(--muted); }
+      .row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+      button.rec { min-width: 140px; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: inherit; font: inherit; cursor: pointer; }
+      button.rec.recording { border-color: var(--accent); color: var(--accent); }
+      button.link { border: 0; background: none; color: var(--accent); cursor: pointer; font: inherit; padding: 0 4px; }
+      .status { min-height: 1.5em; margin-top: 8px; font-size: 13px; }
+      .status.err { color: #d33; }
+      code, kbd { font: 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; padding: 1px 5px; border-radius: 4px; background: rgba(127,127,127,.15); }
+    </style>
+  </head>
+  <body>
+    <h1>Orion Palette</h1>
+    <p class="lead">Arc-style command palette for Orion.</p>
+
+    <h2>Keyboard shortcut</h2>
+    <div id="commands"></div>
+    <div id="status" class="status"></div>
+    <p class="hint">
+      Click a shortcut, then press the new key combination (<kbd>esc</kbd> cancels).
+      If you choose <kbd>⌘T</kbd>, Orion's own “New Tab” menu shortcut may take priority. Free it in
+      <b>System Settings → Keyboard → Keyboard Shortcuts → App Shortcuts</b>: add Orion → menu title
+      <code>New Tab</code> → another key. The palette has a “New Tab” command too.
+    </p>
+
+    <h2>In the palette</h2>
+    <p class="hint">
+      <kbd>↵</kbd> open / switch · <kbd>⇧↵</kbd> open in current tab · <kbd>⌘↵</kbd> search the web ·
+      <kbd>⌘⌫</kbd> close selected tab · <kbd>↑</kbd><kbd>↓</kbd> or <kbd>⌃N</kbd><kbd>⌃P</kbd> move · <kbd>esc</kbd> dismiss
+    </p>
+    <script src="options.js"></script>
+  </body>
+</html>
